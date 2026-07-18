@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estoque - Loja de Roupas</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <h1 class="logo">🧵 Estoque</h1>
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">📊 Painel</button>
+      <button class="nav-btn" data-page="produtos">👕 Produtos</button>
+      <button class="nav-btn" data-page="vendas">🛒 Nova Venda</button>
+      <button class="nav-btn" data-page="historico">🧾 Histórico</button>
+      <button class="nav-btn" data-page="relatorios">📈 Relatórios</button>
+      <button class="nav-btn" data-page="reposicao">⚠️ Comprar</button>
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <!-- DASHBOARD -->
+    <section id="page-dashboard" class="page active">
+      <div class="page-header">
+        <div>
+          <h2>Painel Geral</h2>
+          <p class="hint">Visão geral do negócio em tempo real.</p>
+        </div>
+      </div>
+      <div class="cards" id="dashboard-cards"></div>
+      <div class="dashboard-grid">
+        <div class="card-block">
+          <h3>Mais vendidos no mês</h3>
+          <table class="table" id="tabela-mais-vendidos">
+            <thead><tr><th>Produto</th><th>Qtd. vendida</th><th>Total gerado</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card-block">
+          <h3>Precisa comprar</h3>
+          <table class="table" id="tabela-reposicao-resumo">
+            <thead><tr><th>Produto</th><th>Estoque</th><th>Mínimo</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="page-produtos" class="page">
+      <div class="page-header">
+        <h2>Produtos</h2>
+        <div class="page-header-actions">
+          <input type="text" id="busca-produto" placeholder="Buscar por nome, categoria ou cor...">
+          <button class="btn-primary" id="btn-novo-produto">+ Novo Produto</button>
+        </div>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Produto</th><th>Marca</th><th>Código</th><th>Coleção</th><th>Status</th><th>Estoque</th><th>Venda</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-produtos"></tbody>
+      </table>
+    </section>
+
+    <!-- VENDAS (PDV) -->
+    <section id="page-vendas" class="page">
+      <div class="page-header">
+        <div>
+          <h2>Nova Venda</h2>
+          <p class="hint">Atendimento rápido, organizado e com aparência mais profissional.</p>
+        </div>
+      </div>
+      <div class="pdv-grid">
+        <div class="pdv-busca">
+          <div class="pdv-hero">
+            <div>
+              <h3>Buscar peças</h3>
+              <p>Encontre produtos por nome, marca ou categoria em poucos segundos.</p>
+            </div>
+            <span class="pdv-badge">PDV moderno</span>
+          </div>
+          <input type="text" id="pdv-busca-produto" class="pdv-input" placeholder="Buscar produto para adicionar...">
+          <div id="pdv-resultados" class="pdv-resultados"></div>
+        </div>
+        <div class="pdv-carrinho">
+          <div class="cart-header">
+            <div>
+              <h3>Carrinho</h3>
+              <p>Resumo da venda atual</p>
+            </div>
+            <span class="pdv-chip" id="cart-count">0 itens</span>
+          </div>
+          <table class="table">
+            <thead><tr><th>Produto</th><th>Qtd.</th><th>Preço</th><th>Subtotal</th><th></th></tr></thead>
+            <tbody id="carrinho-itens"></tbody>
+          </table>
+          <div class="pdv-total">
+            <span>Total: <strong id="carrinho-total">R$ 0,00</strong></span>
+          </div>
+          <div class="pdv-form">
+            <select id="forma-pagamento">
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Pix">Pix</option>
+            </select>
+            <input type="text" id="cliente-nome" placeholder="Nome do cliente (opcional)">
+            <button class="btn-primary" id="btn-finalizar-venda">Finalizar Venda</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORICO -->
+    <section id="page-historico" class="page">
+      <h2>Histórico de Vendas</h2>
+      <div class="page-header-actions">
+        <select id="filtro-mes"></select>
+        <select id="filtro-ano"></select>
+      </div>
+      <table class="table">
+        <thead><tr><th>#</th><th>Data</th><th>Total</th><th>Lucro</th><th>Pagamento</th><th>Cliente</th><th>Ações</th></tr></thead>
+        <tbody id="tabela-historico"></tbody>
+      </table>
+    </section>
+
+    <!-- RELATORIOS -->
+    <section id="page-relatorios" class="page">
+      <h2>Relatórios</h2>
+      <div class="page-header-actions">
+        <select id="rel-mes"></select>
+        <select id="rel-ano"></select>
+      </div>
+      <div class="cards" id="relatorio-cards"></div>
+      <div class="card-block">
+        <h3>Vendas por mês (ano selecionado)</h3>
+        <canvas id="grafico-anual" height="90"></canvas>
+      </div>
+    </section>
+
+    <!-- REPOSICAO -->
+    <section id="page-reposicao" class="page">
+      <h2>Produtos para Comprar</h2>
+      <p class="hint">Produtos com quantidade igual ou menor que o estoque mínimo definido.</p>
+      <table class="table">
+        <thead><tr><th>Produto</th><th>Categoria</th><th>Estoque atual</th><th>Estoque mínimo</th><th>Sugestão de compra</th></tr></thead>
+        <tbody id="tabela-reposicao"></tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL PRODUTO -->
+<div class="modal-overlay" id="modal-produto">
+  <div class="modal">
+    <h3 id="modal-produto-titulo">Novo Produto</h3>
+    <form id="form-produto">
+      <input type="hidden" id="produto-id">
+      <label>Nome *<input type="text" id="produto-nome" required></label>
+      <label>Categoria<input type="text" id="produto-categoria" placeholder="Ex: Camiseta, Calça, Vestido"></label>
+      <div class="form-row">
+        <label>Tamanho<input type="text" id="produto-tamanho" placeholder="Ex: P, M, G, 42"></label>
+        <label>Cor<input type="text" id="produto-cor"></label>
+      </div>
+      <label>Fornecedor<input type="text" id="produto-fornecedor"></label>
+      <div class="form-row">
+        <label>Marca<input type="text" id="produto-marca" placeholder="Ex: Nike, Zara"></label>
+        <label>Código<input type="text" id="produto-codigo" placeholder="Ex: REF-001"></label>
+      </div>
+      <div class="form-row">
+        <label>Coleção<input type="text" id="produto-colecao" placeholder="Ex: Verão 2026"></label>
+        <label>Status<select id="produto-status">
+          <option value="Ativo">Ativo</option>
+          <option value="Inativo">Inativo</option>
+          <option value="Destaque">Destaque</option>
+        </select></label>
+      </div>
+      <label>Imagem do produto<input type="file" id="produto-imagem" accept="image/*"></label>
+      <input type="hidden" id="produto-imagem-url-valor">
+      <div id="produto-preview" class="image-preview"></div>
+      <label>Descrição<textarea id="produto-descricao" rows="3" placeholder="Detalhes do produto, composição, observações..."></textarea></label>
+      <div class="form-row">
+        <label>Preço de custo (R$)<input type="number" step="0.01" id="produto-preco-custo"></label>
+        <label>Preço de venda (R$) *<input type="number" step="0.01" id="produto-preco-venda" required></label>
+      </div>
+      <div class="form-row">
+        <label>Quantidade em estoque<input type="number" id="produto-quantidade" value="0"></label>
+        <label>Estoque mínimo<input type="number" id="produto-estoque-minimo" value="3"></label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-cancelar-produto">Cancelar</button>
+        <button type="submit" class="btn-primary">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- AREA DE IMPRESSAO DO RECIBO (so aparece ao imprimir) -->
+<div id="area-recibo" class="recibo-print"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
